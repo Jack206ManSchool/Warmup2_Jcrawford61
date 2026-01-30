@@ -33,8 +33,8 @@ class MyApp(ShowBase):
         self.parent = self.loader.loadModel("./Assets/cube")
 
         x = 0
-        for i in range(100):
-            theta = x
+        for i in range(88):
+            theta = x + 0.53
             self.placeholder2 = self.render.attachNewNode("Placeholder2")
             self.placeholder2.setPos(50.0 * math.cos(theta), 
                                     50.0 * math.sin(theta), 
@@ -46,7 +46,33 @@ class MyApp(ShowBase):
             self.parent.instanceTo(self.placeholder2)
             x = x + 0.06
 
-            self.setBackgroundColor(0, 0, 0)
+        x = 0
+        for i in range(10):
+            increment = x + 5.0 + 1.71
+
+            self.placeholder2 = self.render.attachNewNode("Placeholder2")
+            self.placeholder2.setPos(2.0 * increment, 
+                                    1.0 * increment, 
+                                    0.0 * increment)
+            red = 0.6 * random.random() * 0.4
+            green = 0.6 * random.random() * 0.4
+            blue = 0.6 * random.random() * 0.4
+            self.placeholder2.setColorScale(red, green, blue, 1.0)
+            self.parent.instanceTo(self.placeholder2)
+
+            self.placeholder2 = self.render.attachNewNode("Placeholder2")
+            self.placeholder2.setPos(2.0 * increment, 
+                                    -1.0 * increment, 
+                                    0.0 * increment)
+            red = 0.6 * random.random() * 0.4
+            green = 0.6 * random.random() * 0.4
+            blue = 0.6 * random.random() * 0.4
+            self.placeholder2.setColorScale(red, green, blue, 1.0)
+            self.parent.instanceTo(self.placeholder2)
+
+            x = x + 1.71
+
+        self.setBackgroundColor(0, 0, 0)
 
     def moveNegativeX(self, task):
         self.fighter.setX(self.fighter, -1)
